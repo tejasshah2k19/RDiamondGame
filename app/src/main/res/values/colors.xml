@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Game UI Colors -->
+    <color name="game_bg_start">#1A1025</color>
+    <color name="game_bg_end">#3A1C54</color>
+    <color name="game_input_bg">#40000000</color>
+    <color name="game_input_stroke">#8A56AC</color>
+    <color name="game_input_stroke_focused">#FFD700</color>
+    <color name="game_btn_start">#FF8C00</color>
+    <color name="game_btn_end">#FFD700</color>
+    <color name="game_text_primary">#FFFFFF</color>
+    <color name="game_text_hint">#A0A0A0</color>
+</resources>

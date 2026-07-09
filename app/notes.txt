@@ -1,0 +1,7 @@
+1) internet permission
+2) retrofit dep in build.gradle.kts [ app ]
+3) model class
+4) interface -> api -> method , req ,resp , http method
+5) ApiClient -> initialize retrofit with api url
+
+
