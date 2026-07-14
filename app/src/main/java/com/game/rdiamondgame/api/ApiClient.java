@@ -7,7 +7,7 @@ public class ApiClient {
 
     //server?
     //api url
-   static String API_URL = "http://server-url/api/";
+   static String API_URL = "https://diamondgamenode.onrender.com/api/";
 
     private static Retrofit retrofit;
 

@@ -7,6 +7,8 @@ public class UserModel {
     private String email;
     private String password;
 
+    private Integer credit;
+
     public String getFirstName() {
         return firstName;
     }
@@ -37,5 +39,13 @@ public class UserModel {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public Integer getCredit() {
+        return credit;
+    }
+
+    public void setCredit(Integer credit) {
+        this.credit = credit;
     }
 }

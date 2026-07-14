@@ -13,7 +13,7 @@ public interface UserApiService {
     //input : argument
     //output : response : return type
 
-    @POST("signup url")
+    @POST("auth/signup")
     Call<Object> signup(@Body UserModel userRequest);
 
 }

@@ -1,9 +1,11 @@
 package com.game.rdiamondgame.activities;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,6 +14,13 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.game.rdiamondgame.R;
+import com.game.rdiamondgame.api.ApiClient;
+import com.game.rdiamondgame.api.UserApiService;
+import com.game.rdiamondgame.model.UserModel;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class SignupActivity extends AppCompatActivity {
 
@@ -49,8 +58,51 @@ public class SignupActivity extends AppCompatActivity {
                 String email = edtEmail.getText().toString();
                 String password =edtPassword.getText().toString();
 
+                //validation
+
                 //api call
                 //Retrofit
+
+                //model
+                UserModel userModel = new UserModel();
+                userModel.setFirstName(firstName);
+                userModel.setLastName(lastName);
+                userModel.setEmail(email);
+                userModel.setPassword(password);
+                userModel.setCredit(5000);//first signup bonus
+
+                //apiService - using Retrofit
+                UserApiService apiService  = ApiClient.getRetrofit().create(UserApiService.class);
+
+                Log.i("SignupActivity","api calling ");
+                //call api
+                apiService.signup(userModel).enqueue(new Callback<Object>() {
+                    @Override
+                    public void onResponse(Call<Object> call, Response<Object> response) {
+                        if(response.isSuccessful()){
+                            Toast.makeText(SignupActivity.this,"Signup done",Toast.LENGTH_LONG).show();
+                            //Intenet -> Login
+                            Log.i("SignupActivity","Signup success");
+                        }
+                        Log.i("SignupActivity","onResponse"+response.code());
+
+                    }
+
+                    @Override
+                    public void onFailure(Call<Object> call, Throwable throwable) {
+                        //
+                        Log.i("SignupActivity","Signup fail");
+
+                    }
+                });
+
+
+
+
+
+
+
+
                 //Volley
                 //HttpURLConnection
 
