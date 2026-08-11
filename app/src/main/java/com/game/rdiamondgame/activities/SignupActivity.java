@@ -1,5 +1,6 @@
 package com.game.rdiamondgame.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -78,13 +79,20 @@ public class SignupActivity extends AppCompatActivity {
                 //call api
                 apiService.signup(userModel).enqueue(new Callback<Object>() {
                     @Override
-                    public void onResponse(Call<Object> call, Response<Object> response) {
+                     public void onResponse(Call<Object> call, Response<Object> response) {
                         if(response.isSuccessful()){
                             Toast.makeText(SignupActivity.this,"Signup done",Toast.LENGTH_LONG).show();
                             //Intenet -> Login
                             Log.i("SignupActivity","Signup success");
+                            Intent intent  = new Intent(getApplicationContext(),LoginActivity.class);
+                            startActivity(intent);
                         }
                         Log.i("SignupActivity","onResponse"+response.code());
+
+                        if(response.code() == 400){
+                            Toast.makeText(SignupActivity.this,"Email already exists",Toast.LENGTH_LONG).show();
+
+                        }
 
                     }
 
@@ -92,7 +100,7 @@ public class SignupActivity extends AppCompatActivity {
                     public void onFailure(Call<Object> call, Throwable throwable) {
                         //
                         Log.i("SignupActivity","Signup fail");
-
+                        Log.i("SignupActivity",throwable.getMessage());
                     }
                 });
 

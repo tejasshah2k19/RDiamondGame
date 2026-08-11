@@ -30,7 +30,7 @@
             android:shadowRadius="4" />
 
         <EditText
-            android:id="@+id/et_email"
+            android:id="@+id/edtLoginEmail"
             android:layout_width="match_parent"
             android:layout_height="60dp"
             android:layout_marginTop="64dp"
@@ -45,11 +45,11 @@
             android:textSize="18sp" />
 
         <EditText
-            android:id="@+id/et_password"
+            android:id="@+id/edtLoginPassword"
             android:layout_width="match_parent"
             android:layout_height="60dp"
             android:layout_marginTop="16dp"
-            android:layout_below="@id/et_email"
+            android:layout_below="@id/edtLoginEmail"
             android:background="@drawable/bg_input_field"
             android:hint="Password"
             android:textColorHint="@color/game_text_hint"
@@ -60,11 +60,11 @@
             android:textSize="18sp" />
 
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btn_login"
+            android:id="@+id/btnLoginSubmit"
             android:layout_width="match_parent"
             android:layout_height="64dp"
             android:layout_marginTop="48dp"
-            android:layout_below="@id/et_password"
+            android:layout_below="@id/edtLoginPassword"
             android:background="@drawable/bg_button_game"
             android:text="LOGIN"
             android:textColor="@color/white"
@@ -83,7 +83,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="32dp"
-            android:layout_below="@id/btn_login"
+            android:layout_below="@id/btnLoginSubmit"
             android:background="@android:color/transparent"
             android:text="Don't have an account? Sign up"
             android:textColor="@color/game_text_primary"
